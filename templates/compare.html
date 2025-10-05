@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4 shadow-lg">
+    <h3 class="fw-bold mb-3 text-center text-dark">📈 Model Performance Comparison</h3>
+    {% if labels and rmse_values and r2_values %}
+        <canvas id="metricsChart" height="120"></canvas>
+    {% else %}
+        <p class="text-muted text-center mt-4">No comparison data yet. Train models to view results.</p>
+    {% endif %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    {% if labels and rmse_values and r2_values %}
+    const ctx = document.getElementById('metricsChart');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: {{ labels|tojson }},
+            datasets: [
+                {
+                    label: 'RMSE (Lower is Better)',
+                    data: {{ rmse_values|tojson }},
+                    backgroundColor: 'rgba(255, 193, 7, 0.8)',
+                    borderColor: 'rgba(255, 193, 7, 1)',
+                    borderWidth: 1
+                },
+                {
+                    label: 'R² Score (Higher is Better)',
+                    data: {{ r2_values|tojson }},
+                    backgroundColor: 'rgba(40, 167, 69, 0.8)',
+                    borderColor: 'rgba(40, 167, 69, 1)',
+                    borderWidth: 1
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            interaction: { mode: 'index' },
+            plugins: {
+                legend: { position: 'top' },
+                title: {
+                    display: true,
+                    text: 'Model RMSE vs R² Comparison',
+                    font: { size: 18 }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: { display: true, text: 'Score / Error Value' }
+                },
+                x: {
+                    title: { display: true, text: 'Model Type' }
+                }
+            }
+        }
+    });
+    {% endif %}
+</script>
+{% endblock %}

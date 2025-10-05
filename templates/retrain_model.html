@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Retrain Model with Latest Data</h2>
+    
+    <div class="card">
+        <div class="card-header">
+            <h5>Model Retraining</h5>
+        </div>
+        <div class="card-body">
+            <div class="alert alert-warning">
+                <h6>About Retraining:</h6>
+                <ul>
+                    <li>This will train new models using ALL available data in the database</li>
+                    <li>The best performing model will be selected automatically</li>
+                    <li>This process may take a few minutes</li>
+                </ul>
+            </div>
+            
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h6>Current Database Status</h6>
+                            <p><strong>Total Records:</strong> {{ data_count }}</p>
+                            <p><strong>Latest Date:</strong> {{ latest_date }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            {% if new_data_available %}
+            <div class="alert alert-info">
+                <strong>New data available!</strong> Recent uploads will be included in training.
+            </div>
+            {% endif %}
+            
+            <form method="POST">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    Start Model Retraining
+                </button>
+                <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

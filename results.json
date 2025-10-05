@@ -1,0 +1,1 @@
+{"LinearRegression": {"rmse": 13.372425, "r2": 0.908199}, "DecisionTree": {"rmse": 4.448602, "r2": 0.98984}, "RandomForest": {"rmse": 3.193361, "r2": 0.994765}, "GradientBoosting": {"rmse": 4.454757, "r2": 0.989812}, "XGBoost": {"rmse": 3.197516, "r2": 0.994751}}

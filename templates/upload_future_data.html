@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Upload Future Market Data</h2>
+    
+    <div class="card">
+        <div class="card-header">
+            <h5>Upload New Gold Price Data</h5>
+        </div>
+        <div class="card-body">
+            <div class="alert alert-info">
+                <h6>CSV Format Required:</h6>
+                <ul>
+                    <li><strong>Date</strong> (YYYY-MM-DD)</li>
+                    <li><strong>SPX</strong> (S&P 500 Index)</li>
+                    <li><strong>USO</strong> (US Oil Fund)</li>
+                    <li><strong>SLV</strong> (Silver Price)</li>
+                    <li><strong>EUR/USD</strong> (Euro to USD)</li>
+                    <li><strong>GLD</strong> (Gold Price - Target)</li>
+                </ul>
+            </div>
+            
+            <form method="POST" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="csv_file">Select CSV File:</label>
+                    <input type="file" class="form-control-file" id="csv_file" name="csv_file" accept=".csv" required>
+                </div>
+                
+                <div class="form-check mb-3">
+                    <input type="checkbox" class="form-check-input" id="retrain_model" name="retrain_model" checked>
+                    <label class="form-check-label" for="retrain_model">
+                        Automatically retrain model with new data
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Upload and Process</button>
+                <a href="{{ url_for('upload') }}" class="btn btn-secondary">Back to Regular Upload</a>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Database Info -->
+    <div class="card mt-4">
+        <div class="card-header">
+            <h5>Current Database Status</h5>
+        </div>
+        <div class="card-body">
+            <p><strong>Total Records:</strong> {{ data_count }}</p>
+            <p><strong>Latest Date:</strong> {{ latest_date }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

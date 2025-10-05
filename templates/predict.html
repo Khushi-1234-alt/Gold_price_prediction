@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Predict Gold Price</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body { background: #f8f9fa; }
+        .container { margin-top: 50px; }
+        .card { border-radius: 12px; padding: 20px; }
+        img { margin-top: 20px; border-radius: 10px; max-width: 100%; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2 class="text-center">Predict Gold Price</h2>
+    <form method="POST" class="row g-3 justify-content-center">
+        <div class="col-md-3"><input type="text" name="spx" class="form-control" placeholder="SPX"></div>
+        <div class="col-md-3"><input type="text" name="uso" class="form-control" placeholder="USO"></div>
+        <div class="col-md-3"><input type="text" name="slv" class="form-control" placeholder="SLV"></div>
+        <div class="col-md-3"><input type="text" name="eurusd" class="form-control" placeholder="EUR/USD"></div>
+        <div class="col-md-12 text-center"><button type="submit" class="btn btn-dark">Predict</button></div>
+    </form>
+
+    {% extends "base.html" %}
+{% block content %}
+<div class="card p-4">
+  <h3 class="fw-bold mb-3">💹 Predict Gold Price</h3>
+  <form method="POST">
+    <div class="row">
+      <div class="col-md-3"><label>SPX</label><input type="number" step="any" name="spx" class="form-control" required></div>
+      <div class="col-md-3"><label>USO</label><input type="number" step="any" name="uso" class="form-control" required></div>
+      <div class="col-md-3"><label>SLV</label><input type="number" step="any" name="slv" class="form-control" required></div>
+      <div class="col-md-3"><label>EUR/USD</label><input type="number" step="any" name="eurusd" class="form-control" required></div>
+    </div>
+    <button class="btn btn-custom mt-3 w-100">Predict</button>
+  </form>
+
+  {% if prediction %}
+  <div class="alert alert-success text-center mt-4">
+    <h5>💰 Predicted Gold Price: <b>{{ '%.2f'|format(prediction) }}</b></h5>
+  </div>
+  {% elif error %}
+  <div class="alert alert-danger mt-4 text-center">{{ error }}</div>
+  {% endif %}
+</div>
+{% endblock %}
+</div>
+
+</body>
+</html>

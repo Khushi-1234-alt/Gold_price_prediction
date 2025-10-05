@@ -1,0 +1,71 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gold Price Predictor - Home</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center mt-5">
+  <h1 class="fw-bold">Welcome, {{ session['user'] }} 👋</h1>
+  <p class="lead mt-3">Start by uploading your dataset, training the models, and predicting gold prices.</p>
+  <a href="{{ url_for('upload') }}" class="btn btn-custom mt-3">Upload Dataset</a>
+</div>
+{% endblock %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-warning">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold text-dark" href="#">Gold Predictor</a>
+    <div class="d-flex">
+      <a href="{{ url_for('upload') }}" class="nav-link text-dark">Upload</a>
+      <a href="{{ url_for('train') }}" class="nav-link text-dark">Train</a>
+      <a href="{{ url_for('dashboard') }}" class="nav-link text-dark">Dashboard</a>
+      <a href="{{ url_for('predict') }}" class="nav-link text-dark">Predict</a>
+      <a href="{{ url_for('logout') }}" class="nav-link text-dark">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container text-center mt-5">
+  <h1 class="fw-bold">Welcome, {{ session['user'] }}!</h1>
+  <p class="lead">This is your Gold Price Prediction dashboard.</p>
+
+  <div class="row mt-5">
+    <div class="col-md-3">
+      <div class="card shadow-sm p-3">
+        <h5 class="fw-bold">📂 Upload Data</h5>
+        <p>Upload your gold dataset (CSV)</p>
+        <a href="{{ url_for('upload') }}" class="btn btn-warning">Upload</a>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow-sm p-3">
+        <h5 class="fw-bold">⚙️ Train Models</h5>
+        <p>Train multiple ML algorithms</p>
+        <a href="{{ url_for('train') }}" class="btn btn-warning">Train</a>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow-sm p-3">
+        <h5 class="fw-bold">📊 Dashboard</h5>
+        <p>View metrics & charts</p>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-warning">View</a>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow-sm p-3">
+        <h5 class="fw-bold">🔮 Predict</h5>
+        <p>Predict future gold price</p>
+        <a href="{{ url_for('predict') }}" class="btn btn-warning">Predict</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
